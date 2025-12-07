@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" ng-app="slotMachineApp">
+<head>
+  <meta charset="utf-8">
+  <title>Máquina Tragamonedas</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- AngularJS 1.x desde CDN -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body ng-controller="SlotController as vm">
+
+  <div class="container">
+    <h1 class="title">Máquina Tragamonedas</h1>
+
+    <!-- Tablero / Carretes -->
+    <div class="board" ng-class="{'board-win': vm.resultClass === 'win', 'board-lose': vm.resultClass === 'lose', 'board-almost': vm.resultClass === 'almost'}">
+      <div class="reel" ng-repeat="(index, reel) in vm.reels track by index">
+        <div class="reel-inner">
+          <!-- Durante el spin: mostrar la tira animada -->
+          <div class="reel-strip" ng-if="vm.isSpinning">
+            <div class="symbol" ng-repeat="symbol in vm.symbols">
+              <img ng-if="symbol.img" ng-src="{{symbol.img}}" alt="{{symbol.name}}">
+              <span class="symbol-text" ng-if="!symbol.img">{{ symbol.name }}</span>
+            </div>
+            <div class="symbol" ng-repeat="symbol in vm.symbols">
+              <img ng-if="symbol.img" ng-src="{{symbol.img}}" alt="{{symbol.name}}">
+              <span class="symbol-text" ng-if="!symbol.img">{{ symbol.name }}</span>
+            </div>
+            <div class="symbol" ng-repeat="symbol in vm.symbols">
+              <img ng-if="symbol.img" ng-src="{{symbol.img}}" alt="{{symbol.name}}">
+              <span class="symbol-text" ng-if="!symbol.img">{{ symbol.name }}</span>
+            </div>
+          </div>
+          <!-- Cuando termina: mostrar solo el símbolo ganador -->
+          <div class="symbol" ng-if="!vm.isSpinning">
+            <img ng-if="reel.img" ng-src="{{reel.img}}" alt="{{reel.name}}">
+            <span class="symbol-text" ng-if="!reel.img">{{ reel.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de girar -->
+    <button class="spin-button"
+            ng-click="vm.spin()"
+            ng-disabled="vm.isSpinning">
+      {{ vm.isSpinning ? 'Girando...' : 'Girar' }}
+    </button>
+
+    <!-- Resultado -->
+    <div class="result"
+         ng-if="vm.lastResult"
+         ng-class="vm.resultClass">
+      {{ vm.lastResult }}
+    </div>
+
+    <!-- Estadísticas -->
+    <h2 class="stats-title">Estadísticas</h2>
+    <table class="stats-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Cantidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ganadas (3 iguales)</td>
+          <td>{{ vm.stats.win }}</td>
+        </tr>
+        <tr>
+          <td>Casi (2 iguales)</td>
+          <td>{{ vm.stats.almost }}</td>
+        </tr>
+        <tr>
+          <td>Perdidas (todas diferentes)</td>
+          <td>{{ vm.stats.lose }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>
